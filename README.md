@@ -88,23 +88,6 @@ cp-tutor/
 
 没有这些文件也能正常使用，只是讲解深度的自适应会弱一些。
 
-## 作为 npm 包安装
-
-本仓库同时发布到 **GitHub Packages**：`@username-wzy/cp-tutor`。
-
-```bash
-npm config set @username-wzy:registry https://npm.pkg.github.com
-npm install @username-wzy/cp-tutor
-```
-
-> GitHub Packages 的 npm 源**即使公开包也要求带凭据读取**。先在 GitHub 生成带 `read:packages` 的 token，然后写进 `~/.npmrc`：
-> `//npm.pkg.github.com/:_authToken=<YOUR_TOKEN>`
->
-> 装完后把包内容放进 skills 目录即可使用：
-> `cp -r node_modules/@username-wzy/cp-tutor ~/.workbuddy/skills/cp-tutor`
-
-发布流程：打 tag 触发（`git tag v0.1.0 && git push origin v0.1.0`），工作流自动校验 `package.json` 版本与 tag 一致，再用 `GITHUB_TOKEN` 推送到 `npm.pkg.github.com`。
-
 ## License
 
 MIT
