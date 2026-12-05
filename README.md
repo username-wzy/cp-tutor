@@ -64,8 +64,11 @@ cp-tutor/
     ├── cpp23-style.md              # C++23 竞赛代码规范与对拍模板
     ├── difficulty-calibration.md   # CSP-S / AtCoder 难度档位
     ├── journal.md                  # 解题档案格式与持久化规范
+    ├── luogu-profile.md            # 作者本机的洛谷 AC 画像（470 题，用于讲解深度自适应）
     └── visual-explanation.md       # HTML 可视化规范（KaTeX 强制 + 自检脚本）
 ```
+
+> `luogu-profile.md` 是作者本人的学习画像，属于**示例**：它让 skill 能判断「哪些算法已经闭环、哪些是空白」。换成自己的数据时，按 `journal.md` 的格式重写即可；删掉也不影响使用，只是讲解深度不再自适应。
 
 ## 可选：个人学习档案
 
