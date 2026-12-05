@@ -1,5 +1,7 @@
 # cp-tutor
 
+[![markdown check](https://github.com/username-wzy/cp-tutor/actions/workflows/markdown-check.yml/badge.svg)](https://github.com/username-wzy/cp-tutor/actions/workflows/markdown-check.yml)
+
 **竞赛编程教练 Skill** — 面向 AtCoder / Codeforces / 洛谷 / CSP-J/S / ICPC 的算法训练助手。可用于 WorkBuddy、Claude Code 等支持 `SKILL.md` 的 Agent。
 
 > A competitive-programming tutor skill: hint ladders, correctness proofs, C++23 code style, post-contest review, and KaTeX-rendered visual explanations. Chinese-first.
@@ -53,9 +55,12 @@ git clone https://github.com/username-wzy/cp-tutor.git ~/.workbuddy/skills/cp-tu
 
 ## 目录结构
 
-```
+```text
 cp-tutor/
 ├── SKILL.md                        # 主入口：哲学、六模式、工作流、Web 交付规范
+├── .github/
+│   ├── workflows/markdown-check.yml  # CI：markdownlint + skill 结构检查
+│   └── scripts/check-skill.mjs       # frontmatter / references / 链接校验
 └── references/
     ├── modes.md                    # 六种模式的执行协议
     ├── problem-solving.md          # 观察与转化的方法论
@@ -74,7 +79,7 @@ cp-tutor/
 
 `references/journal.md` 定义了档案格式，实际数据建议放在 `~/.cp-tutor/`（不进仓库）：
 
-```
+```text
 ~/.cp-tutor/
 ├── journal.md      # 每题一条：算法标签、结果、卡点、核心观察
 ├── mistakes.md     # 错误模式聚合（如「int 溢出」出现 3 次）

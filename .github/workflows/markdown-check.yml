@@ -1,0 +1,37 @@
+name: markdown check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - ".markdownlint-cli2.yaml"
+      - ".github/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: md-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint & structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: markdownlint（排版）
+        run: npx --yes markdownlint-cli2@0.13.0
+
+      - name: skill 结构检查（frontmatter / 引用 / 链接）
+        run: node .github/scripts/check-skill.mjs

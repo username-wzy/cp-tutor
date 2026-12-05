@@ -1,0 +1,18 @@
+# markdownlint-cli2 配置
+# 中文文档按字符数限制行长没有意义，直接关掉；其余保持默认严格度。
+config:
+  MD013: false
+  # 文档里会引用行内 HTML 作为「反面写法」示例
+  MD033: false
+  # **xxx** 独占一行当作小标题使用
+  MD036: false
+  # 不同 reference 文件复用相同的二级标题
+  MD024:
+    siblings_only: true
+
+globs:
+  - "**/*.md"
+
+ignores:
+  - "node_modules/**"
+  - ".git/**"
