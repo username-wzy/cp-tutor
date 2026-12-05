@@ -1,0 +1,44 @@
+name: publish package
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: npm → GitHub Packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 准备 Node 与 registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@username-wzy"
+
+      - name: 校验版本号与 tag 一致
+        if: github.ref_type == 'tag'
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          TAG="${GITHUB_REF_NAME#v}"
+          echo "package.json = $PKG / tag = $TAG"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::package.json 版本 $PKG 与 tag $TAG 不一致"
+            exit 1
+          fi
+
+      - name: 预览打包内容
+        run: npm pack --dry-run
+
+      - name: 发布
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

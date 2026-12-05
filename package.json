@@ -1,0 +1,33 @@
+{
+  "name": "@username-wzy/cp-tutor",
+  "version": "0.1.0",
+  "description": "竞赛编程教练 Skill：分层提示、正确性证明、C++23 规范、赛后复盘与 KaTeX 可视化讲解",
+  "keywords": [
+    "workbuddy",
+    "skill",
+    "agent",
+    "competitive-programming",
+    "atcoder",
+    "codeforces",
+    "tutor"
+  ],
+  "license": "MIT",
+  "author": "username-wzy",
+  "homepage": "https://github.com/username-wzy/cp-tutor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username-wzy/cp-tutor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username-wzy/cp-tutor/issues"
+  },
+  "files": [
+    "SKILL.md",
+    "references/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
